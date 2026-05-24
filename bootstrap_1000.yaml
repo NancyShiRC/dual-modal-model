@@ -1,0 +1,37 @@
+# Bootstrap analysis configuration for model_output.xlsx
+
+# 分析范围
+# sheets 可写：
+#   all
+#   或 ["uniHEIHC", "conchHEIHC"]
+# groups 可写：
+#   all
+#   或 ["internal", "external"]
+analysis:
+  sheets: ["all"]
+  groups: ["internal", "external"]
+  group_aliases:
+    train: ["train", "Train"]
+    internal: ["internal", "Internal Validation"]
+    external: ["external", "External Validation"]
+
+# 列名配置
+columns:
+  group: "group"
+  true_label: "true_label"
+  pred_prob: "label_1"
+  sample_id: "SampleID"
+
+# 模型参数
+model:
+  threshold: 0.5
+
+# Bootstrap参数
+bootstrap:
+  n_iterations: 1000
+  random_seed: 42
+
+# 输出配置
+output:
+  dir: "./outputs/bootstrap_1000"
+  save_detailed: true
